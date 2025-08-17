@@ -15,10 +15,12 @@ import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
 import AuthModal from "@/components/auth-modal";
 
-function Router() {
+function Router({ isAuthenticated, onAuthModal }: { isAuthenticated: boolean; onAuthModal: (type: "login" | "signup") => void }) {
   return (
     <Switch>
-      <Route path="/" component={Landing} />
+      <Route path="/">
+        <Landing isAuthenticated={isAuthenticated} onAuthModal={onAuthModal} />
+      </Route>
       <Route path="/features" component={Features} />
       <Route path="/smart-documentation" component={SmartDocumentation} />
       <Route path="/interview-copilot" component={InterviewCopilot} />
@@ -31,20 +33,33 @@ function Router() {
 
 function App() {
   const [authModal, setAuthModal] = useState<"login" | "signup" | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [userEmail, setUserEmail] = useState<string>("");
+
+  const handleAuthSuccess = (email: string) => {
+    setIsAuthenticated(true);
+    setUserEmail(email);
+    setAuthModal(null);
+  };
 
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <div className="min-h-screen bg-primary-bg text-white">
-          <Navigation onAuthModal={setAuthModal} />
+          <Navigation 
+            onAuthModal={setAuthModal} 
+            isAuthenticated={isAuthenticated}
+            userEmail={userEmail}
+          />
           <main className="pt-16">
-            <Router />
+            <Router isAuthenticated={isAuthenticated} onAuthModal={setAuthModal} />
           </main>
           <Footer />
           <AuthModal 
             type={authModal} 
             onClose={() => setAuthModal(null)}
             onSwitch={(type) => setAuthModal(type)}
+            onAuthSuccess={handleAuthSuccess}
           />
           <Toaster />
         </div>

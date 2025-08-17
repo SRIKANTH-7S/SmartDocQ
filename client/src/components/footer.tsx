@@ -1,4 +1,4 @@
-import { DollarSign } from "lucide-react";
+import { Brain } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="flex items-center mb-4 md:mb-0">
             <div className="w-8 h-8 bg-primary-blue rounded-lg flex items-center justify-center mr-3">
-              <DollarSign className="text-white text-lg" />
+              <Brain className="text-white h-5 w-5" />
             </div>
             <span className="text-xl font-semibold">SmartDocQ</span>
           </div>

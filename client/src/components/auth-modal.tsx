@@ -10,14 +10,14 @@ import { z } from "zod";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
+  password: z.string().min(8, "Password must be at least 8 characters"),
 });
 
 const signupSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
-  confirmPassword: z.string().min(6, "Password confirmation is required"),
+  password: z.string().min(8, "Password must be at least 8 characters"),
+  confirmPassword: z.string().min(8, "Password confirmation is required"),
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Passwords don't match",
   path: ["confirmPassword"],
@@ -27,9 +27,10 @@ interface AuthModalProps {
   type: "login" | "signup" | null;
   onClose: () => void;
   onSwitch: (type: "login" | "signup") => void;
+  onAuthSuccess?: (email: string) => void;
 }
 
-export default function AuthModal({ type, onClose, onSwitch }: AuthModalProps) {
+export default function AuthModal({ type, onClose, onSwitch, onAuthSuccess }: AuthModalProps) {
   const [isLoading, setIsLoading] = useState(false);
 
   const loginForm = useForm({
@@ -53,9 +54,13 @@ export default function AuthModal({ type, onClose, onSwitch }: AuthModalProps) {
   const onLoginSubmit = async (data: z.infer<typeof loginSchema>) => {
     setIsLoading(true);
     try {
-      // TODO: Implement login API call
-      console.log("Login data:", data);
-      onClose();
+      // Simple validation: email contains @ and password is at least 8 characters
+      if (data.email.includes('@') && data.password.length >= 8) {
+        onAuthSuccess?.(data.email);
+        console.log("Login successful:", data.email);
+      } else {
+        throw new Error("Invalid credentials");
+      }
     } catch (error) {
       console.error("Login error:", error);
     } finally {
@@ -66,9 +71,13 @@ export default function AuthModal({ type, onClose, onSwitch }: AuthModalProps) {
   const onSignupSubmit = async (data: z.infer<typeof signupSchema>) => {
     setIsLoading(true);
     try {
-      // TODO: Implement signup API call
-      console.log("Signup data:", data);
-      onClose();
+      // Simple validation: email contains @ and password is at least 8 characters
+      if (data.email.includes('@') && data.password.length >= 8) {
+        onAuthSuccess?.(data.email);
+        console.log("Signup successful:", data.email);
+      } else {
+        throw new Error("Invalid signup data");
+      }
     } catch (error) {
       console.error("Signup error:", error);
     } finally {
