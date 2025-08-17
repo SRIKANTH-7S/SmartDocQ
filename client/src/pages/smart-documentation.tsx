@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FileText, MessageSquare, User, Bot, Send, Upload, Plus, X, MoreVertical } from "lucide-react";
 import FileUpload from "@/components/file-upload";
+import Navigation from "@/components/navigation";
 
 interface Message {
   id: string;
@@ -157,7 +158,13 @@ export default function SmartDocumentation() {
   const currentChat = chatSessions.find(chat => chat.id === currentChatId);
 
   return (
-    <div className="flex h-screen bg-primary-bg">
+    <>
+      <Navigation 
+        onAuthModal={() => {}} 
+        isAuthenticated={true} 
+        userEmail="user@example.com" 
+      />
+      <div className="flex h-screen bg-primary-bg pt-16">
       {/* Sidebar */}
       <div className="w-80 bg-card-bg border-r border-border-color flex flex-col">
         {/* Sidebar Header */}
@@ -367,5 +374,6 @@ export default function SmartDocumentation() {
         </div>
       </div>
     </div>
+    </>
   );
 }

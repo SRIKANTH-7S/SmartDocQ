@@ -130,7 +130,13 @@ export default function Landing({ isAuthenticated = false, onAuthModal }: Landin
 
   const handleTryFeature = (feature: "smart-documentation" | "interview-copilot") => {
     if (isAuthenticated) {
-      setLocation(`/${feature}`);
+      if (feature === "smart-documentation") {
+        setLocation("/upload");
+      } else if (feature === "interview-copilot") {
+        setLocation("/upload-resume");
+      } else {
+        setLocation(`/${feature}`);
+      }
     } else {
       onAuthModal?.("signup");
     }

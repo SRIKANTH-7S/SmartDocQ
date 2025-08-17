@@ -59,8 +59,10 @@ export default function Navigation({ onAuthModal, isAuthenticated = false, userE
           <div className="flex items-center space-x-4">
             {isAuthenticated ? (
               <div className="flex items-center space-x-3">
-                <div className="flex items-center space-x-2 px-3 py-2 bg-card-bg rounded-lg">
-                  <User className="h-4 w-4 text-primary-blue" />
+                <div className="flex items-center space-x-2">
+                  <div className="w-8 h-8 bg-primary-blue rounded-full flex items-center justify-center">
+                    <User className="h-4 w-4 text-white" />
+                  </div>
                   <span className="text-sm">{userEmail}</span>
                 </div>
               </div>

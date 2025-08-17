@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MessageSquare, User, Bot, Send, Upload, Plus, X, MoreVertical, FileText, Briefcase } from "lucide-react";
 import FileUpload from "@/components/file-upload";
+import Navigation from "@/components/navigation";
 
 interface Message {
   id: string;
@@ -157,7 +158,13 @@ export default function InterviewCopilot() {
   const currentSession = interviewSessions.find(session => session.id === currentSessionId);
 
   return (
-    <div className="flex h-screen bg-primary-bg">
+    <>
+      <Navigation 
+        onAuthModal={() => {}} 
+        isAuthenticated={true} 
+        userEmail="user@example.com" 
+      />
+      <div className="flex h-screen bg-primary-bg pt-16">
       {/* Sidebar */}
       <div className="w-80 bg-card-bg border-r border-border-color flex flex-col">
         {/* Sidebar Header */}
@@ -367,5 +374,6 @@ export default function InterviewCopilot() {
         </div>
       </div>
     </div>
+    </>
   );
 }
